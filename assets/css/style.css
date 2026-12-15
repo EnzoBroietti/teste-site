@@ -54,6 +54,15 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+/* Barra de rolagem fina e discreta (Chrome, Edge, Firefox) */
+html { scrollbar-width: thin; scrollbar-color: #3d3a36 var(--ink); }
+html:hover { scrollbar-color: #5a5650 var(--ink); }
+/* Safari */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: #3d3a36; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
 body {
   margin: 0;
   font-family: var(--font);
