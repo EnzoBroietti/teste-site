@@ -610,7 +610,7 @@ h3 { font-size: 1.2rem; }
 
   .hero { align-items: center; padding: 140px 0 72px; }
   /* foto aproximada no prédio: a parte de baixo (carros) fica fora da tela ou atrás da faixa de informações */
-  .hero-media img { height: 135%; object-position: 50% 0; }
+  .hero-media img { top: -7%; height: 135%; object-position: 50% 0; }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(11,11,11,.6) 0%, rgba(11,11,11,0) 20%),
