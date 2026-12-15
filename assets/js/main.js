@@ -1,9 +1,9 @@
-/* You Gym – interações (sem dependências) */
+/* Move Fit – interações (sem dependências) */
 (function () {
   'use strict';
 
   /* ---------- Destaca o dia de hoje na tabela de horários ----------
-     Usa o dia em Guaramirim (America/Sao_Paulo), independente do fuso do visitante. */
+     Usa o dia em Jaraguá do Sul (America/Sao_Paulo), independente do fuso do visitante. */
   function todayInGym() {
     try {
       var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date());
