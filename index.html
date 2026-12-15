@@ -171,8 +171,13 @@
           </a>
         </div>
         <ul class="hero-meta hero-anim" style="--d:4">
-          <li><span class="status" data-open-status><span class="status-dot"></span><span data-open-text>Seg a Sex, 5h às 23h30</span></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> R. Paulo Butschardt, 89 · Centro</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Seg a Sex · 5h às 23h30</li>
+          <li>
+            <a class="meta-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.+Paulo+Butschardt,+89+-+Centro,+Guaramirim+-+SC,+89270-000" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> R. Paulo Butschardt, 89 · Centro
+              <span class="meta-go">Como chegar <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -497,7 +502,6 @@
           </address>
 
           <div class="hours reveal">
-            <p class="status status-block" data-open-status><span class="status-dot"></span><span data-open-text>Confira nossos horários</span></p>
             <dl class="hours-list">
               <div data-days="1,2,3,4,5"><dt>Segunda a sexta</dt><dd>5h às 23h30</dd></div>
               <div data-days="6"><dt>Sábado</dt><dd>8h às 14h</dd></div>
@@ -526,16 +530,20 @@
 
     <!-- ============ CTA FINAL ============ -->
     <section class="cta-final" aria-labelledby="cta-title" data-observe>
-      <svg class="beams beams-cta" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 60 L600 360 L1200 60"/>
-        <path d="M120 0 L600 260 L1080 0"/>
-      </svg>
-      <div class="container cta-inner reveal">
-        <h2 id="cta-title" class="display-sm">Seu próximo treino <br>pode ser hoje.</h2>
-        <p>Agende uma aula experimental e venha conhecer a You Gym de perto.</p>
-        <a class="btn btn-primary btn-lg" href="https://wa.me/5547991561025?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental%20na%20You%20Gym." target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Agende sua aula experimental
-        </a>
+      <div class="container cta-grid">
+        <div class="cta-inner reveal">
+          <p class="eyebrow eyebrow-light">Guaramirim · SC</p>
+          <h2 id="cta-title" class="display-sm">Seu próximo treino <br>pode ser hoje.</h2>
+          <p class="cta-text">Agende uma aula experimental e venha conhecer a You Gym de perto.</p>
+          <a class="btn btn-primary btn-lg" href="https://wa.me/5547991561025?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20aula%20experimental%20na%20You%20Gym." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Agende sua aula experimental
+          </a>
+        </div>
+        <!-- Foto: troque por outra de mesmo nome (retrato 9:16) -->
+        <figure class="cta-photo">
+          <img src="assets/img/fachada-por-do-sol-640.webp" width="640" height="1138" loading="lazy" decoding="async"
+               alt="Fachada da You Gym ao entardecer, com o letreiro iluminado e o céu alaranjado ao fundo">
+        </figure>
       </div>
     </section>
   </main>

@@ -10,10 +10,11 @@ you-gym/
 ├── sitemap.xml
 └── assets/
     ├── css/style.css     ← cores, fontes e layout
-    ├── js/main.js        ← menu, horário "aberto agora", planos, galeria
+    ├── js/main.js        ← menu, dia de hoje nos horários, planos, galeria
     ├── fonts/            ← Archivo (Google Fonts, licença OFL), hospedada localmente
     └── img/
         ├── fachada-*.webp          ← fundo do topo (hero)
+        ├── fachada-por-do-sol-640.webp ← foto da chamada final (retrato 9:16)
         ├── aulas-coletivas-*.webp  ← foto da seção Modalidades
         ├── logo-branco.* / logo-preto.*
         ├── og-image.jpg            ← imagem de compartilhamento (WhatsApp, Facebook)
@@ -67,6 +68,8 @@ Tente manter cada foto abaixo de 250 KB.
 **Fundo do topo (hero):** troque `fachada-1000.webp`, `fachada-1600.webp`, `fachada-2400.webp` (horizontal) e
 `fachada-mobile-600.webp`, `fachada-mobile-900.webp` (vertical, para celular) mantendo os nomes.
 
+**Chamada final (antes do rodapé):** troque `fachada-por-do-sol-640.webp` por outra foto vertical (9:16), com o mesmo nome.
+
 ### Hero com vídeo
 
 Para usar vídeo no fundo do topo, coloque o arquivo em `assets/video/hero.mp4` (curto, 10–15 s, sem áudio, até 4 MB)
@@ -108,17 +111,20 @@ Os preços foram copiados da página de vendas oficial (EVO) em **14/12/2026**.
 
 ## Como trocar horários
 
-Os horários aparecem em três lugares:
-1. `index.html`, seção `HORÁRIOS + MAPA` (lista) e rodapé;
-2. `index.html`, bloco `openingHoursSpecification` no `<head>` (SEO);
-3. `assets/js/main.js`, objeto `HOURS`, que calcula o selo "Aberto agora · fecha às …" pelo horário de Brasília.
+Os horários aparecem em três lugares do `index.html`:
+1. topo da página (`hero-meta`);
+2. seção `HORÁRIOS + MAPA` (lista) e rodapé;
+3. bloco `openingHoursSpecification` no `<head>` (SEO).
 
 ## Cores e fontes
 
 No topo do `assets/css/style.css`:
 
-- `--green: #4caf50`: cor principal da You Gym, a mesma configurada no sistema EVO.
-- `--green-ink: #2e7d32`: versão mais escura, usada só em textos sobre fundo claro (o verde original não passa no contraste AA sobre branco).
+A paleta segue a identidade do Instagram e do logo: preto, branco e vermelho.
+
+- `--red: #e10024`: fundo dos botões (texto branco com contraste AA).
+- `--red-bright: #ff3049`: textos, ícones e linhas sobre fundo preto.
+- `--red-ink: #b8001d`: textos vermelhos sobre fundo claro.
 - `--ink: #0b0b0b` e `--paper: #f4f2ee`: preto e off-white da base.
 - Fonte: **Archivo** (variável, de 400 a 800 e de 100% a 125% de largura).
 

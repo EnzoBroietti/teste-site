@@ -2,68 +2,20 @@
 (function () {
   'use strict';
 
-  /* ---------- Horário de funcionamento ----------
-     Minutos desde 00h. Dia: 0 = domingo ... 6 = sábado.
-     Para alterar horários, mude aqui E no HTML (seção #contato e rodapé). */
-  var HOURS = {
-    0: [8 * 60, 12 * 60],          // domingo 8h–12h
-    1: [5 * 60, 23 * 60 + 30],     // segunda 5h–23h30
-    2: [5 * 60, 23 * 60 + 30],
-    3: [5 * 60, 23 * 60 + 30],
-    4: [5 * 60, 23 * 60 + 30],
-    5: [5 * 60, 23 * 60 + 30],     // sexta
-    6: [8 * 60, 14 * 60]           // sábado 8h–14h
-  };
-  var DAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-
-  function fmt(min) {
-    var h = Math.floor(min / 60), m = min % 60;
-    return h + 'h' + (m ? String(m).padStart(2, '0') : '');
-  }
-
-  // Hora atual em Guaramirim (America/Sao_Paulo), independente do fuso do visitante
-  function nowInGym() {
+  /* ---------- Destaca o dia de hoje na tabela de horários ----------
+     Usa o dia em Guaramirim (America/Sao_Paulo), independente do fuso do visitante. */
+  function todayInGym() {
     try {
-      var parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      }).formatToParts(new Date());
-      var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
-      var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-      return { day: day, min: parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10) };
+      var wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' }).format(new Date());
+      return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
     } catch (e) {
-      var d = new Date();
-      return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() };
+      return new Date().getDay();
     }
   }
-
-  function openStatus() {
-    var n = nowInGym();
-    var today = HOURS[n.day];
-    if (n.min >= today[0] && n.min < today[1]) {
-      return { open: true, text: 'Aberto agora · fecha às ' + fmt(today[1]) };
-    }
-    if (n.min < today[0]) {
-      return { open: false, text: 'Fechado · abre hoje às ' + fmt(today[0]) };
-    }
-    var next = (n.day + 1) % 7;
-    return { open: false, text: 'Fechado · abre amanhã (' + DAY_NAMES[next] + ') às ' + fmt(HOURS[next][0]) };
-  }
-
-  function renderStatus() {
-    var s = openStatus();
-    document.querySelectorAll('[data-open-status]').forEach(function (el) {
-      el.classList.toggle('is-open', s.open);
-      el.classList.toggle('is-closed', !s.open);
-      var t = el.querySelector('[data-open-text]');
-      if (t) t.textContent = s.text;
-    });
-    var day = String(nowInGym().day);
-    document.querySelectorAll('.hours-list [data-days]').forEach(function (row) {
-      row.classList.toggle('is-today', row.getAttribute('data-days').split(',').indexOf(day) > -1);
-    });
-  }
-  renderStatus();
-  setInterval(renderStatus, 60 * 1000);
+  var today = String(todayInGym());
+  document.querySelectorAll('.hours-list [data-days]').forEach(function (row) {
+    row.classList.toggle('is-today', row.getAttribute('data-days').split(',').indexOf(today) > -1);
+  });
 
   /* ---------- Cabeçalho ---------- */
   var header = document.querySelector('[data-header]');
