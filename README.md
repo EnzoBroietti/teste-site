@@ -37,13 +37,11 @@ Depois acesse http://localhost:8000. Abrir o `index.html` com duplo clique tamb�
 - **Netlify**: arraste a pasta `you-gym` para https://app.netlify.com/drop.
 - **Vercel**: `npx vercel` dentro da pasta, ou importe o repositório no painel. Não há comando de build. O diretório de saída é a própria pasta.
 
-Se o domínio final **não** for `https://www.yougymacademia.com.br/`, procure esse endereço no `index.html`, no `robots.txt` e no `sitemap.xml` e troque pelo novo.
-Ele aparece no canonical, no Open Graph e no schema.org.
+O site está publicado hoje em `https://enzobroietti.github.io/teste-site/`. Ao mudar de endereço (um domínio próprio, por exemplo),
+procure esse endereço no `index.html`, no `robots.txt` e no `sitemap.xml` e troque pelo novo.
+Ele aparece no canonical, no Open Graph (imagem de compartilhamento no WhatsApp) e no schema.org.
 
-> ⚠️ Hoje esse domínio aponta para a página de vendas do EVO, e os botões "Matricule-se" levam para
-> `https://www.yougymacademia.com.br/YOUGYMSC/1/page/landing-page`. Se o domínio principal passar a apontar
-> para este site, confirme com o suporte do EVO/W12 qual endereço a página de vendas vai usar (um subdomínio,
-> por exemplo) e atualize os links "Matricule-se" e "Ver a agenda de aulas".
+Os botões "Matricule-se" abrem o WhatsApp com o nome do plano já escrito na mensagem. A matrícula é finalizada pela equipe.
 
 ---
 
@@ -107,7 +105,7 @@ Atualize o número inteiro, os centavos e o total. Se a diferença entre anual e
 `economize R$ 360` no seletor (hoje: R$ 159,90 × 12 − R$ 1.558,80 = R$ 360).
 Atualize também o `priceRange` no bloco `application/ld+json` do `<head>`.
 
-Os preços foram copiados da página de vendas oficial (EVO) em **14/12/2026**.
+Os preços foram copiados da página de vendas oficial da You Gym em **14/12/2026**.
 
 ## Como trocar horários
 
@@ -134,9 +132,8 @@ As linhas de luz diagonais (classe `.beams`) vêm dos LEDs em "V" da fachada e d
 
 - [ ] O que o plano **VIP** inclui a mais (planos Anual VIP e Recorrente VIP)
 - [ ] 3 depoimentos reais de alunos (texto e nome)
-- [ ] @ do Instagram (rodapé; o link aponta hoje para instagram.com)
 - [ ] Horários em feriados
 - [ ] "Site desenvolvido por …" (rodapé)
 - [ ] 6 fotos reais para a galeria
-- [ ] CEP: os dados confirmados dizem **89270-000**, mas o rodapé do site EVO mostra 89270-504. O site usa 89270-000.
+- [ ] CEP: os dados confirmados dizem **89270-000**, mas o rodapé do site antigo mostra 89270-504. O site usa 89270-000.
 - [ ] Se a academia oferece mesmo aula experimental, e em que condições (gratuita ou não). O site não promete gratuidade.

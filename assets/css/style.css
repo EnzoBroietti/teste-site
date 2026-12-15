@@ -262,6 +262,12 @@ h3 { font-size: 1.2rem; }
 .hero-meta li { display: inline-flex; align-items: center; gap: 8px; }
 
 .hero-meta .icon { color: var(--red-bright); }
+.hero-meta { align-items: flex-start; }
+.hero-meta .meta-hours { align-items: flex-start; }
+.meta-hours .icon { margin-top: 3px; }
+.meta-hours dl { margin: 0; display: grid; grid-template-columns: auto auto; column-gap: 16px; row-gap: 3px; }
+.meta-hours dl div { display: contents; }
+.meta-hours dd { margin: 0; font-weight: 600; color: var(--white); font-variant-numeric: tabular-nums; }
 .meta-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; text-decoration: none; transition: color .2s; }
 .meta-link .meta-go { white-space: nowrap; }
 @media (max-width: 559px) { .meta-link .meta-go { margin-left: calc(1.15em + 8px); } }
@@ -300,7 +306,7 @@ h3 { font-size: 1.2rem; }
 .stars { display: inline-flex; gap: 3px; color: #fbbc04; }
 .stars svg { width: 18px; height: 18px; }
 .stars-dark { color: #e0a000; }
-.proof-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line-dark); padding-top: 20px; }
+.proof-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; border-top: 1px solid var(--line-dark); padding-top: 20px; }
 .proof-facts li { font-size: .82rem; line-height: 1.35; color: var(--muted-on-dark); }
 .proof-facts strong { display: block; font-size: 1.6rem; font-weight: 780; font-stretch: 110%; letter-spacing: -.03em; color: var(--white); }
 
