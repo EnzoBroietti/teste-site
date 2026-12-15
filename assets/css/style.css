@@ -609,8 +609,9 @@ h3 { font-size: 1.2rem; }
   .header-cta { display: inline-flex; }
 
   .hero { align-items: center; padding: 140px 0 72px; }
-  /* foto aproximada no prédio: a parte de baixo (carros) fica fora da tela ou atrás da faixa de informações */
-  .hero-media img { top: -7%; height: 135%; object-position: 50% 0; }
+  /* enquadramento da foto: do topo do prédio (linha 168 de 1703 px da foto) até o teto dos carros (linha 1112)
+     ocupa a área entre o menu (84px) e o fim do topo. 1703/944 = 1.804 e 168/944 = .178 */
+  .hero-media img { top: calc(84px - (100% - 84px) * .178); height: calc((100% - 84px) * 1.804); object-position: 50% 0; }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(11,11,11,.6) 0%, rgba(11,11,11,0) 20%),
@@ -668,7 +669,7 @@ h3 { font-size: 1.2rem; }
 
 @media (min-width: 960px) and (max-width: 1199px) {
   /* telas médias: aproxima mais e puxa o letreiro para a direita, longe do título */
-  .hero-media img { height: 150%; object-position: 30% 0; }
+  .hero-media img { object-position: 30% 0; }
 }
 
 @media (min-width: 760px) and (max-width: 1199px) {
@@ -679,6 +680,8 @@ h3 { font-size: 1.2rem; }
 @media (min-width: 1200px) {
   /* faixa de informações sobre a parte de baixo da foto do topo (vidro escuro) */
   .hero { padding-bottom: 200px; }
+  /* mesmo enquadramento, mas terminando no topo da faixa (136px acima do fim do topo) */
+  .hero-media img { top: calc(84px - (100% - 220px) * .178); height: calc((100% - 220px) * 1.804); }
   .proof {
     position: relative; z-index: 2; margin-top: -136px;
     background: rgba(11, 11, 11, .55);
