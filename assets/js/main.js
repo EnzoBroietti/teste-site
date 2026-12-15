@@ -66,7 +66,7 @@
   /* ---------- Revelar no scroll ---------- */
   var revealEls = document.querySelectorAll('.reveal, [data-observe]');
   // escalonamento suave entre irmãos
-  document.querySelectorAll('.bento, .plan-cards, .gallery, .testimonials, .mod-featured').forEach(function (group) {
+  document.querySelectorAll('.bento, .plan-cards, .gallery, .testimonials').forEach(function (group) {
     Array.prototype.forEach.call(group.children, function (child, i) { child.style.setProperty('--stagger', (i * 80) + 'ms'); });
   });
   if ('IntersectionObserver' in window) {
