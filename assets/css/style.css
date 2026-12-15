@@ -609,12 +609,13 @@ h3 { font-size: 1.2rem; }
   .header-cta { display: inline-flex; }
 
   .hero { align-items: center; padding: 140px 0 72px; }
-  .hero-media img { object-position: 50% 40%; }
+  /* foto aproximada no prédio: a parte de baixo (carros) fica fora da tela ou atrás da faixa de informações */
+  .hero-media img { height: 135%; object-position: 50% 0; }
   .hero-shade {
     background:
       linear-gradient(180deg, rgba(11,11,11,.6) 0%, rgba(11,11,11,0) 20%),
       linear-gradient(90deg, rgba(11,11,11,.96) 0%, rgba(11,11,11,.78) 34%, rgba(11,11,11,.15) 66%, rgba(11,11,11,.05) 100%),
-      linear-gradient(0deg, rgba(11,11,11,.85) 0%, rgba(11,11,11,0) 30%);
+      linear-gradient(0deg, rgba(11,11,11,.9) 0%, rgba(11,11,11,.55) 22%, rgba(11,11,11,0) 45%);
   }
   .hero-content { padding-top: 40px; }
   .hero-lead { font-size: 1.2rem; }
@@ -665,12 +666,25 @@ h3 { font-size: 1.2rem; }
   .wa-float { right: 28px; bottom: 28px; }
 }
 
+@media (min-width: 960px) and (max-width: 1199px) {
+  /* telas médias: aproxima mais e puxa o letreiro para a direita, longe do título */
+  .hero-media img { height: 150%; object-position: 30% 0; }
+}
+
 @media (min-width: 760px) and (max-width: 1199px) {
   .proof-inner { grid-template-columns: 1fr 1fr; column-gap: 48px; }
   .proof-item:nth-child(2) { border-top: 0; }
 }
 
 @media (min-width: 1200px) {
+  /* faixa de informações sobre a parte de baixo da foto do topo (vidro escuro) */
+  .hero { padding-bottom: 200px; }
+  .proof {
+    position: relative; z-index: 2; margin-top: -136px;
+    background: rgba(11, 11, 11, .55);
+    -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%);
+    border-top: 1px solid rgba(255, 255, 255, .08);
+  }
   .proof-inner { grid-template-columns: auto auto auto auto; justify-content: space-between; align-items: center; padding-block: 28px; }
   .proof-item { padding: 0 0 0 clamp(24px, 3.5vw, 56px); border-top: 0; border-left: 1px solid var(--line-dark); align-self: stretch; display: flex; align-items: center; }
   .proof-item:first-child { padding-left: 0; border-left: 0; }
